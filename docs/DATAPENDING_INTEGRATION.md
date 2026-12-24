@@ -42,8 +42,8 @@ SQLite projection on the aliased sample. It does not execute the full Snowflake 
 change any Snowflake object, or prove a defect in a live environment.
 
 The companion project provides a matched baseline control (no counterfactual or
-remediation needed) and a controlled lineage-change case. Live Snowflake read-only
-integration and isolated warehouse verification are later milestones.
+remediation needed) and a controlled lineage-change case. A private aggregate-only Snowflake MCP adapter now exists in the companion engine;
+its actual protocol has been tested with synthetic aggregate fixtures, not the live warehouse.
 
 ## Test
 
@@ -53,3 +53,16 @@ python -m unittest discover -s tests -p test_investigation_bundle.py -v
 
 Keep generated bundles outside the public website. Only the bounded evidence summary
 and cited public source excerpts should be served to the public browser.
+
+## Private Snowflake reader (milestone 4)
+
+Review [the provisioning SQL](../sql/setup_datapending_investigation_reader.sql)
+for an independent synthetic portfolio account only. It defines a separate reader
+role, warehouse and four secure aggregate views. Confirm deployed relation names
+(including dbt custom schemas), grants, PUBLIC/inherited privileges, aggregate
+sensitivity and a credit budget before execution. No changes were applied to a
+warehouse. The current Bronze candidate counts and observed Silver lineage counts
+are separate observations; they cannot prove causation. Null event dates are
+excluded from date-scoped tool queries. Dispute amounts are as stored, without a
+currency assertion. See the companion engine's docs/PIPELINE_MCP.md for the actual
+private MCP client and live validation gates.
