@@ -66,3 +66,14 @@ are separate observations; they cannot prove causation. Null event dates are
 excluded from date-scoped tool queries. Dispute amounts are as stored, without a
 currency assertion. See the companion engine's docs/PIPELINE_MCP.md for the actual
 private MCP client and live validation gates.
+
+### Phase 5: source reference checks
+
+After authorized personal-account provisioning, pause source/model updates for the
+validation interval and use [the independent direct-source baseline SQL](../sql/validate_datapending_investigation_sources.sql)
+under an approved source-reading role. Verify deployed schema names first, set a
+known 1–31-day interval and an approved compute budget, then save the one generated
+JSON cell locally. The companion engine compares eight selected aggregates against
+actual MCP tool evidence from the same date window. The operator must review query
+history and reader grants; the reference does not establish key-level parity or
+causation, and the SQL has not been executed on Snowflake here.
