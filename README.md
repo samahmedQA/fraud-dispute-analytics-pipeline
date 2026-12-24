@@ -302,3 +302,9 @@ Detailed implementation notes, stage-by-stage commands, Snowflake setup, contrac
 This project is licensed under the [MIT License](LICENSE).
 
 ---
+
+## DataPending integration
+
+Export commit-pinned synthetic run metadata, approved public SQL excerpts and an
+isolated incremental selection experiment for the DataPending investigator.
+See [DataPending integration guide](docs/DATAPENDING_INTEGRATION.md).
